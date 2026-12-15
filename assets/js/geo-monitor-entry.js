@@ -19,8 +19,13 @@
   const navs = [...document.querySelectorAll('header nav')];
   if (navs.length) {
     navs.forEach(nav => {
-      if (nav.querySelector('a[href*="geo-monitor"]')) return;
       const mobile = !!nav.closest('#mobile-menu') || /mobile/i.test(nav.className);
+      const existing = nav.querySelector('a[href*="geo-monitor"]');
+      if (existing) {
+        existing.classList.add('geo-monitor-nav-cta');
+        if (mobile) existing.classList.add('mobile-link');
+        return;
+      }
       const contact = [...nav.querySelectorAll('a')].find(a => /contact|let.s talk/i.test(a.textContent));
       nav.insertBefore(link(mobile), contact || null);
     });
