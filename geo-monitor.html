@@ -35,7 +35,17 @@
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 10%,#1a2d50 0,transparent 38%),var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
     a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 44px));margin:auto}
     header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center}
-    .nav{display:flex;align-items:center;justify-content:space-between}.logo{width:155px;height:auto;object-fit:contain}.navlinks{display:flex;align-items:center;gap:25px;color:#b8c4d8;font-size:12px}.navlinks a:hover{color:#fff}.navlinks .geo-nav{padding:9px 13px;border:1px solid #4f7cff;border-radius:5px;background:linear-gradient(110deg,#176bff55,#55c6d822);color:#e5edff;font-weight:700;box-shadow:0 0 18px #176bff25}.navlinks .geo-nav:hover{background:#176bff;color:#fff}.language-toggle{border:1px solid #526789;background:#ffffff08;color:#dce6f7;border-radius:5px;padding:8px 11px;font:700 10px "DM Sans",sans-serif;cursor:pointer}.language-toggle:hover{border-color:#8da6ff;background:#ffffff12}
+.site-logo{max-width:100%;height:auto;object-fit:contain;display:block}
+    .bg-blueprint{background-size:40px 40px;background-image:linear-gradient(to right,rgba(23,107,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(23,107,255,.05) 1px,transparent 1px);position:fixed;inset:0;z-index:-2;pointer-events:none}
+    .glass-panel{background:rgba(45,62,95,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(23,107,255,.15)}
+    .geo-monitor-active-nav{display:inline-flex;align-items:center;padding:9px 12px;border:1px solid rgba(23,107,255,.7);background:linear-gradient(110deg,rgba(23,107,255,.24),rgba(23,107,255,.06));color:#f5f7fa!important;box-shadow:0 0 16px rgba(23,107,255,.13);transition:all .25s ease}
+    .geo-monitor-active-nav:hover{background:#176bff;box-shadow:0 0 22px rgba(23,107,255,.3)}
+    .geo-monitor-mobile-active{display:block;color:#fff!important;padding:12px 16px;border:1px solid rgba(23,107,255,.65);background:rgba(23,107,255,.14);box-shadow:inset 0 0 18px rgba(23,107,255,.08)}
+    .language-toggle{border:1px solid rgba(23,107,255,.4);background:rgba(45,62,95,.2);color:#f5f7fa;padding:9px 12px;font:700 10px "Orbitron",sans-serif;letter-spacing:1px;cursor:pointer;transition:all .25s}
+    .language-toggle:hover{border-color:#176bff;background:rgba(23,107,255,.1);box-shadow:0 0 14px rgba(23,107,255,.15)}
+    #mobile-menu{display:flex}
+    #mobile-menu.hidden{display:none}
+    @media(max-width:767px){.geo-monitor-active-nav{display:none}}
     .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:7px;font-size:12px;font-weight:700;transition:.2s}
     .primary{background:var(--blue);color:white;box-shadow:0 8px 24px #4f7cff33}.primary:hover{transform:translateY(-2px);background:#668cff}
     .secondary{border:1px solid #50617d;color:#e7edf8}.secondary:hover{border-color:#829aff;background:#ffffff08}
@@ -63,16 +73,52 @@
     @media(max-width:520px){.wrap{width:min(100% - 30px,1180px)}header{height:65px}.logo{width:130px}h1{font-size:38px}.feature-grid{grid-template-columns:1fr}.workflow{grid-template-columns:1fr}.visual-grid{grid-template-columns:1fr}.demo-shell iframe{height:650px}.cta,.foot{display:block}.cta .btn{margin-top:18px}.foot span{display:block;margin:6px 0}.footer-grid{grid-template-columns:repeat(2,1fr)}.footer-brand{grid-column:span 2}}
   </style>
 </head>
-<body>
-  <header><div class="wrap nav">
-    <a href="/" aria-label="ROHAN Growth Studio"><img class="logo" src="/rohan-logo-top.png" alt="ROHAN Growth Studio"></a>
-    <nav class="navlinks" aria-label="Main navigation">
-      <a href="/">Home</a><a href="/solutions.html">Solutions</a><a href="/cases.html">Cases</a><a href="/pricing.html">Pricing</a><a href="/insights.html">Insights</a><a href="/blog/">Blog</a><a href="/tools/">Tools</a><a class="geo-nav" href="/geo-monitor.html">GEO Monitor ↗</a><a class="nav-cta" href="/contact.html">Contact</a>
-    </nav>
-    <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">中文</button>
-  </div></header>
+<body class="antialiased selection:bg-accent selection:text-white">
+  <div class="bg-blueprint"></div>
+  <div class="fixed top-[-50%] right-[-10%] w-[120%] h-[150%] bg-surface/5 transform skew-x-12 pointer-events-none z-[-1]"></div>
+  <!-- Header -->
+    <header
+      class="fixed top-0 w-full z-50 glass-panel border-b border-white/5 transition-all duration-300"
+    >
+      <div class="max-w-[1400px] mx-auto px-6 h-20 flex items-center justify-between">
+        <a href="/" class="flex items-center hover:opacity-80 transition-opacity duration-300 z-50">
+          <img src="/rohan-logo-top.png" alt="ROHAN logo" class="site-logo h-11 md:h-14 w-auto" />
+        </a>
+        <nav class="hidden md:flex items-center gap-5 font-tech text-xs tracking-widest text-cool/80" aria-label="Desktop navigation">
+          <a href="/" class="hover:text-accent transition-colors">Home</a>
+          <a href="/solutions.html" class="hover:text-accent transition-colors">Solutions</a>
+          <a href="/cases.html" class="hover:text-accent transition-colors">Cases</a>
+          <a href="/pricing.html" class="hover:text-accent transition-colors">Pricing</a>
+          <a href="/insights.html" class="hover:text-accent transition-colors">Insights</a>
+          <a href="/blog/" class="hover:text-accent transition-colors">Blog</a>
+          <a href="/tools/" class="hover:text-accent transition-colors">Tools</a>
+          <a href="/geo-monitor.html" class="geo-monitor-active-nav">GEO Monitor</a>
+          <a href="/contact.html" class="hover:text-accent transition-colors">Contact</a>
+        </nav>
+        <div class="flex items-center gap-3 md:gap-4">
+          <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">中文</button>
+          <a href="/contact.html" class="text-xs font-tech tracking-wider border border-accent/40 px-5 py-2.5 hover:border-accent hover:bg-accent/10 transition-colors duration-300 backdrop-blur-md rounded-sm hidden md:block">LET'S TALK</a>
+          <button id="mobile-menu-btn" class="md:hidden text-cool p-2 hover:text-accent transition-colors z-50" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <i class="ph-bold ph-list text-2xl"></i>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="fixed inset-0 bg-base/98 backdrop-blur-xl z-40 hidden flex-col pt-28 px-8 items-center border-t border-accent/20">
+        <nav class="flex flex-col gap-8 text-center font-tech text-sm tracking-[0.2em] w-full" aria-label="Mobile navigation">
+          <a href="/" class="mobile-link text-cool hover:text-accent pb-4 border-b border-steel/20 block">HOME</a>
+          <a href="/solutions.html" class="mobile-link text-cool hover:text-accent pb-4 border-b border-steel/20 block">SOLUTIONS</a>
+          <a href="/cases.html" class="mobile-link text-cool hover:text-accent pb-4 border-b border-steel/20 block">CASES</a>
+          <a href="/pricing.html" class="mobile-link text-cool hover:text-accent pb-4 border-b border-steel/20 block">PRICING</a>
+          <a href="/insights.html" class="mobile-link text-cool hover:text-accent pb-4 border-b border-steel/20 block">INSIGHTS</a>
+          <a href="/blog/" class="mobile-link text-cool hover:text-accent pb-4 border-b border-steel/20 block">BLOG</a>
+          <a href="/tools/" class="mobile-link text-cool hover:text-accent pb-4 border-b border-steel/20 block">TOOLS</a>
+          <a href="/geo-monitor.html" class="mobile-link geo-monitor-mobile-active pb-4 border-b border-steel/20 block">GEO MONITOR</a>
+          <a href="/contact.html" class="mobile-link text-accent pb-4 block">LET'S TALK</a>
+        </nav>
+      </div>
+    </header>
 
-  <main>
+  <main class="pt-20">
     <section class="wrap hero">
       <div>
         <div class="eyebrow">ROHAN GROWTH STUDIO · PRODUCT LAB</div>
@@ -156,6 +202,23 @@
    toggle.setAttribute('aria-label',next==='zh'?'Switch to English':'切换到中文');
  };
  toggle.addEventListener('click',()=>setLanguage(language==='en'?'zh':'en'));
+})();
+</script>
+<script>
+(() => {
+ const btn=document.getElementById('mobile-menu-btn');
+ const menu=document.getElementById('mobile-menu');
+ if(!btn||!menu)return;
+ const icon=btn.querySelector('i');
+ const close=()=>{menu.classList.add('hidden');btn.setAttribute('aria-expanded','false');if(icon){icon.classList.remove('ph-x');icon.classList.add('ph-list')}};
+ btn.addEventListener('click',()=>{
+   const opening=menu.classList.contains('hidden');
+   menu.classList.toggle('hidden',!opening);
+   btn.setAttribute('aria-expanded',String(opening));
+   if(icon){icon.classList.toggle('ph-x',opening);icon.classList.toggle('ph-list',!opening)}
+ });
+ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 })();
 </script>
 </body>
