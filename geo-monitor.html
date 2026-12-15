@@ -15,7 +15,12 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script>
+    tailwind.config = {theme:{extend:{colors:{base:"#0B1324",surface:"#2D3E5F",surfaceLight:"#1A2642",accent:"#176BFF",steel:"#4B5563",cool:"#F5F7FA",darker:"#070C1A"},fontFamily:{heading:['"Exo 2"',"sans-serif"],body:["Raleway","sans-serif"],tech:["Orbitron","sans-serif"]}}}};
+  </script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -32,7 +37,7 @@
   </script>
   <style>
     :root{--bg:#0b1324;--panel:#111e35;--line:#263753;--ink:#f4f7fc;--muted:#a4b1c6;--blue:#4f7cff;--cyan:#55c6d8}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 10%,#1a2d50 0,transparent 38%),var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 10%,#1a2d50 0,transparent 38%),var(--bg);color:var(--ink);font-family:"Raleway",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
     a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 44px));margin:auto}
     header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center}
 .site-logo{max-width:100%;height:auto;object-fit:contain;display:block}
@@ -51,7 +56,7 @@
     .secondary{border:1px solid #50617d;color:#e7edf8}.secondary:hover{border-color:#829aff;background:#ffffff08}
     .hero{padding:86px 0 72px;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
     .eyebrow{color:#8da6ff;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-    h1{font:800 clamp(36px,5vw,58px)/1.1 Manrope,sans-serif;letter-spacing:-2px;margin:18px 0 20px;max-width:700px}
+    h1{font:700 clamp(36px,5vw,58px)/1.1 "Exo 2",sans-serif;letter-spacing:-2px;margin:18px 0 20px;max-width:700px}
     .hero p{color:#b3bfd2;font-size:15px;line-height:1.9;max-width:610px}
     .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
     .hero-note{font-size:10px!important;color:#8291aa!important;margin-top:18px}
@@ -59,10 +64,10 @@
     .visual-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff13;padding-bottom:13px;color:#aab8ce;font-size:10px}
     .live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#56c99d;margin-right:6px}
     .visual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
-    .mini{background:#ffffff08;border:1px solid #ffffff0d;border-radius:8px;padding:12px}.mini small{display:block;color:#94a3ba;font-size:9px}.mini b{display:block;font:700 22px Manrope;margin-top:8px}
+    .mini{background:#ffffff08;border:1px solid #ffffff0d;border-radius:8px;padding:12px}.mini small{display:block;color:#94a3ba;font-size:9px}.mini b{display:block;font:700 22px "Exo 2",sans-serif;margin-top:8px}
     .visual-bars{display:grid;gap:12px;padding:12px 2px}.barrow{display:grid;grid-template-columns:90px 1fr 38px;align-items:center;gap:9px;color:#b7c3d6;font-size:9px}.track{height:6px;border-radius:10px;background:#ffffff12;overflow:hidden}.track i{height:100%;display:block;border-radius:10px;background:linear-gradient(90deg,#617dff,#4ec4d5)}
-    .section{padding:68px 0;border-top:1px solid #ffffff12}.section h2{font:700 clamp(25px,3vw,36px) Manrope,sans-serif;letter-spacing:-1px;margin:12px 0}.lead{color:#a9b7cc;line-height:1.8;max-width:760px;font-size:13px}
-    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:28px}.feature{padding:22px;border:1px solid #ffffff14;background:#ffffff06;border-radius:10px;min-height:170px}.feature .num{color:#8da6ff;font:700 11px Manrope;letter-spacing:1px}.feature h3{font-size:14px;margin:17px 0 9px}.feature p{font-size:11px;color:#a4b1c6;line-height:1.8;margin:0}
+    .section{padding:68px 0;border-top:1px solid #ffffff12}.section h2{font:700 clamp(25px,3vw,36px) "Exo 2",sans-serif;letter-spacing:-1px;margin:12px 0}.lead{color:#a9b7cc;line-height:1.8;max-width:760px;font-size:13px}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:28px}.feature{padding:22px;border:1px solid #ffffff14;background:#ffffff06;border-radius:10px;min-height:170px}.feature .num{color:#8da6ff;font:700 11px "Orbitron",sans-serif;letter-spacing:1px}.feature h3{font-size:14px;margin:17px 0 9px}.feature p{font-size:11px;color:#a4b1c6;line-height:1.8;margin:0}
     .workflow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:28px}.step{border-top:2px solid #5f7fff;padding:15px 12px;background:#ffffff06}.step b{font-size:12px}.step p{color:#9eacc2;font-size:10px;line-height:1.7}
     .tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px}.tech{border:1px solid #ffffff14;background:#ffffff06;padding:20px;border-radius:10px}.tech h3{font-size:13px;margin:0 0 12px}.tech ul{padding-left:17px;margin:0;color:#aab8ce;font-size:11px;line-height:2}
     .demo-shell{border:1px solid #ffffff22;border-radius:12px;overflow:hidden;background:#f5f7fb;margin-top:28px;box-shadow:0 30px 80px #0006}.demo-bar{height:45px;background:#111d32;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#b6c4d9;font-size:10px}.demo-bar a{color:#a9b7ff}.demo-shell iframe{width:100%;height:860px;border:0;display:block;background:#f5f7fb}
