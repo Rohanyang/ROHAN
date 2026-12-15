@@ -39,14 +39,15 @@
     :root{--bg:#0b1324;--panel:#111e35;--line:#263753;--ink:#f4f7fc;--muted:#a4b1c6;--blue:#4f7cff;--cyan:#55c6d8}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 10%,#1a2d50 0,transparent 38%),var(--bg);color:var(--ink);font-family:"Raleway",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
     a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 44px));margin:auto}
-    header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center}
-.site-logo{max-width:100%;height:auto;object-fit:contain;display:block}
+    .site-logo{max-width:100%;height:auto;object-fit:contain;display:block}
     .bg-blueprint{background-size:40px 40px;background-image:linear-gradient(to right,rgba(23,107,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(23,107,255,.05) 1px,transparent 1px);position:fixed;inset:0;z-index:-2;pointer-events:none}
     .glass-panel{background:rgba(45,62,95,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(23,107,255,.15)}
     .geo-monitor-active-nav{display:inline-flex;align-items:center;padding:9px 12px;border:1px solid rgba(23,107,255,.7);background:linear-gradient(110deg,rgba(23,107,255,.24),rgba(23,107,255,.06));color:#f5f7fa!important;box-shadow:0 0 16px rgba(23,107,255,.13);transition:all .25s ease}
     .geo-monitor-active-nav:hover{background:#176bff;box-shadow:0 0 22px rgba(23,107,255,.3)}
     .geo-monitor-mobile-active{display:block;color:#fff!important;padding:12px 16px;border:1px solid rgba(23,107,255,.65);background:rgba(23,107,255,.14);box-shadow:inset 0 0 18px rgba(23,107,255,.08)}
-    .language-toggle{border:1px solid rgba(23,107,255,.4);background:rgba(45,62,95,.2);color:#f5f7fa;padding:9px 12px;font:700 10px "Orbitron",sans-serif;letter-spacing:1px;cursor:pointer;transition:all .25s}
+    .language-switch-row{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding-top:14px}
+    .language-hint{font:500 9px "Orbitron",sans-serif;letter-spacing:1.5px;color:#8291aa}
+    .language-toggle{border:1px solid rgba(23,107,255,.4);background:rgba(45,62,95,.2);color:#f5f7fa;padding:8px 12px;font:700 10px "Orbitron",sans-serif;letter-spacing:1px;cursor:pointer;transition:all .25s}
     .language-toggle:hover{border-color:#176bff;background:rgba(23,107,255,.1);box-shadow:0 0 14px rgba(23,107,255,.15)}
     #mobile-menu{display:flex}
     #mobile-menu.hidden{display:none}
@@ -54,7 +55,7 @@
     .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:7px;font-size:12px;font-weight:700;transition:.2s}
     .primary{background:var(--blue);color:white;box-shadow:0 8px 24px #4f7cff33}.primary:hover{transform:translateY(-2px);background:#668cff}
     .secondary{border:1px solid #50617d;color:#e7edf8}.secondary:hover{border-color:#829aff;background:#ffffff08}
-    .hero{padding:86px 0 72px;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+    .hero{padding:42px 0 72px;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
     .eyebrow{color:#8da6ff;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
     h1{font:700 clamp(36px,5vw,58px)/1.1 "Exo 2",sans-serif;letter-spacing:-2px;margin:18px 0 20px;max-width:700px}
     .hero p{color:#b3bfd2;font-size:15px;line-height:1.9;max-width:610px}
@@ -101,7 +102,6 @@
           <a href="/contact.html" class="hover:text-accent transition-colors">Contact</a>
         </nav>
         <div class="flex items-center gap-3 md:gap-4">
-          <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">中文</button>
           <a href="/contact.html" class="text-xs font-tech tracking-wider border border-accent/40 px-5 py-2.5 hover:border-accent hover:bg-accent/10 transition-colors duration-300 backdrop-blur-md rounded-sm hidden md:block">LET'S TALK</a>
           <button id="mobile-menu-btn" class="md:hidden text-cool p-2 hover:text-accent transition-colors z-50" type="button" aria-label="Open navigation menu" aria-expanded="false">
             <i class="ph-bold ph-list text-2xl"></i>
@@ -124,6 +124,10 @@
     </header>
 
   <main class="pt-20">
+    <div class="wrap language-switch-row">
+      <span class="language-hint">LANGUAGE / 语言</span>
+      <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">中文</button>
+    </div>
     <section class="wrap hero">
       <div>
         <div class="eyebrow">ROHAN GROWTH STUDIO · PRODUCT LAB</div>
@@ -197,8 +201,10 @@
  const toggle=document.getElementById('language-toggle');
  let language='en';
  const nodes=[];
- const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- while(walker.nextNode()){const n=walker.currentNode;const raw=n.nodeValue;const key=raw.trim();if(dict[key])nodes.push({n,raw,key});}
+ document.querySelectorAll('main, footer').forEach(root=>{
+   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+   while(walker.nextNode()){const n=walker.currentNode;const raw=n.nodeValue;const key=raw.trim();if(dict[key])nodes.push({n,raw,key});}
+ });
  const setLanguage=(next)=>{
    language=next;
    nodes.forEach(({n,raw,key})=>{const lead=raw.match(/^\\s*/)?.[0]||'';const tail=raw.match(/\\s*$/)?.[0]||'';n.nodeValue=lead+(next==='zh'?dict[key]:key)+tail;});
