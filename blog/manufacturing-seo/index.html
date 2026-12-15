@@ -325,5 +325,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 const menuBtn=document.getElementById("menu-btn");const mobileMenu=document.getElementById("mobile-menu");
 menuBtn.addEventListener("click",()=>{const open=mobileMenu.classList.toggle("hidden")===false;mobileMenu.classList.toggle("flex",open);menuBtn.setAttribute("aria-expanded",String(open));menuBtn.setAttribute("aria-label",open?"Close navigation":"Open navigation");const icon=menuBtn.querySelector("i");icon.classList.toggle("ph-list",!open);icon.classList.toggle("ph-x",open);});
 </script>
+  <script src="/assets/js/geo-monitor-entry.js" defer></script>
 </body>
 </html>
