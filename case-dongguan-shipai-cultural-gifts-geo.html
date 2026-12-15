@@ -29,7 +29,45 @@
 </head>
 <body class="antialiased">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TTJPFHJ4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<header class="fixed top-0 w-full z-50 glass-panel"><div class="max-w-[1400px] mx-auto px-6 h-20 flex items-center justify-between"><a href="/" class="flex items-center"><img src="/rohan-logo-top.png" alt="ROHAN Growth Studio" class="h-11 w-auto"></a><nav class="hidden md:flex items-center gap-6 font-tech text-xs tracking-widest text-cool/80"><a href="/">Home</a><a href="/solutions.html">Solutions</a><a href="/cases.html" class="text-accent">Cases</a><a href="/pricing.html">Pricing</a><a href="/insights.html">Insights</a><a href="/blog/">Blog</a><a href="/tools/">Tools</a><a href="/geo-monitor.html">GEO Monitor</a><a href="/contact.html">Contact</a></nav></div></header>
+<header
+      class="fixed top-0 w-full z-50 glass-panel border-b border-white/5 transition-all duration-300"
+    >
+      <div class="max-w-[1400px] mx-auto px-6 h-20 flex items-center justify-between">
+        <a href="/" class="flex items-center hover:opacity-80 transition-opacity duration-300 z-50">
+          <img src="/rohan-logo-top.png" alt="ROHAN logo" class="site-logo h-11 md:h-14 w-auto" />
+        </a>
+        <nav class="hidden md:flex items-center gap-5 font-tech text-xs tracking-widest text-cool/80">
+          <a href="/" class="hover:text-accent transition-colors">Home</a>
+          <a href="/solutions.html" class="hover:text-accent transition-colors">Solutions</a>
+          <a href="/cases.html" class="text-accent hover:text-accent transition-colors" aria-current="page">Cases</a>
+          <a href="/pricing.html" class="hover:text-accent transition-colors">Pricing</a>
+          <a href="/insights.html" class="hover:text-accent transition-colors">Insights</a>
+          <a href="/blog/" class="hover:text-accent transition-colors">Blog</a>
+          <a href="/tools/" class="hover:text-accent transition-colors">Tools</a>
+          <a href="/geo-monitor.html" class="hover:text-accent transition-colors">GEO Monitor</a>
+          <a href="/contact.html" class="hover:text-accent transition-colors">Contact</a>
+        </nav>
+        <div class="flex items-center gap-4">
+          <a href="/contact.html" class="text-xs font-tech tracking-wider border border-accent/40 px-5 py-2.5 hover:border-accent hover:bg-accent/10 transition-colors duration-300 backdrop-blur-md rounded-sm hidden md:block">LET'S TALK</a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden text-cool p-2 hover:text-accent transition-colors z-50">
+            <i class="ph-bold ph-list text-2xl"></i>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="fixed inset-0 bg-base/98 backdrop-blur-xl z-40 hidden flex-col pt-28 px-8 items-center border-t border-accent/20">
+        <nav class="flex flex-col gap-8 text-center font-tech text-sm tracking-[0.2em] w-full">
+          <a href="/" class="mobile-link text-cool hover:text-accent pb-4 border-b border-steel/20 block">HOME</a>
+          <a href="/solutions.html" class="mobile-link text-cool hover:text-accent pb-4 border-b border-steel/20 block">SOLUTIONS</a>
+          <a href="/cases.html" aria-current="page" class="mobile-link text-accent hover:text-white pb-4 border-b border-steel/20 block">CASES</a>
+          <a href="/pricing.html" class="mobile-link text-cool hover:text-accent pb-4 border-b border-steel/20 block">PRICING</a>
+          <a href="/insights.html" class="mobile-link text-cool hover:text-accent pb-4 border-b border-steel/20 block">INSIGHTS</a>
+          <a href="/blog/" class="mobile-link text-cool hover:text-accent pb-4 border-b border-steel/20 block">BLOG</a>
+          <a href="/tools/" class="mobile-link text-cool hover:text-accent pb-4 border-b border-steel/20 block">TOOLS</a>
+          <a href="/geo-monitor.html" class="mobile-link text-cool hover:text-accent pb-4 border-b border-steel/20 block">GEO MONITOR</a>
+          <a href="/contact.html" class="mobile-link text-accent hover:text-white pb-4 block">LET'S TALK</a>
+        </nav>
+      </div>
+    </header>
 <main class="pt-32">
 <section class="max-w-[1200px] mx-auto px-6 pb-12">
 <div class="font-tech text-[10px] tracking-[0.22em] text-accent mb-5">CULTURAL & CREATIVE GIFTS / GEO CASE STUDY</div>
@@ -102,4 +140,28 @@
 <section class="max-w-[1200px] mx-auto px-6 py-14"><div class="border border-accent/30 bg-accent/5 p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6"><div><div class="font-tech text-[10px] tracking-widest text-accent mb-3">EXPLORE MORE INDUSTRY CASES</div><h2 class="font-heading text-2xl md:text-3xl font-bold mb-2">还想了解其他行业的 GEO 实践？</h2><p class="text-sm text-cool/60">返回案例库，浏览更多制造业、文创与本地专业服务案例。</p></div><a href="/cases.html#industry-case-library" class="inline-flex items-center justify-center gap-3 bg-accent hover:bg-blue-500 px-6 py-4 text-sm font-semibold whitespace-nowrap">浏览更多行业案例 <i class="ph-bold ph-arrow-right"></i></a></div></section>
 </main>
 <footer class="border-t border-white/10 py-8"><div class="max-w-[1200px] mx-auto px-6 flex flex-col md:flex-row justify-between gap-4 text-xs text-cool/40"><span>© 2026 ROHAN Growth Studio. All rights reserved.</span><div class="flex gap-5"><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms-of-use.html">Terms of Use</a></div></div></footer>
+<script>
+      // Shared site navigation: mobile menu
+      (() => {
+        const mobileBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        if (!mobileBtn || !mobileMenu) return;
+        const mobileLinks = mobileMenu.querySelectorAll(".mobile-link");
+        const icon = mobileBtn.querySelector("i");
+        const closeMenu = () => {
+          mobileMenu.classList.add("hidden");
+          mobileMenu.classList.remove("flex");
+          mobileBtn.setAttribute("aria-expanded", "false");
+          if (icon) { icon.classList.remove("ph-x"); icon.classList.add("ph-list"); }
+        };
+        mobileBtn.addEventListener("click", () => {
+          const isOpen = mobileMenu.classList.toggle("hidden") === false;
+          mobileMenu.classList.toggle("flex", isOpen);
+          mobileBtn.setAttribute("aria-expanded", String(isOpen));
+          if (icon) { icon.classList.toggle("ph-x", isOpen); icon.classList.toggle("ph-list", !isOpen); }
+        });
+        mobileLinks.forEach(link => link.addEventListener("click", closeMenu));
+        document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
+      })();
+    </script>
 </body></html>
